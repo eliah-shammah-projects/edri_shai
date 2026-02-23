@@ -1,0 +1,13 @@
+name: Say Hello
+
+# Dispara a cada push
+on:
+  [push]
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print hello
+        run: echo "hello"
+        
