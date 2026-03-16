@@ -1,13 +1,16 @@
 name: Say Hello
 
-# Dispara a cada push
 on:
   [push]
 
 jobs:
   say-hello:
     runs-on: ubuntu-latest
+    env:
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
     steps:
       - name: Print hello
-        run: echo "hello"
-        
+        run: |
+          echo "hello"
+          echo "DB_USER is $DB_USER"
